@@ -1,0 +1,7 @@
+interface:
+  display_name: "GitHub Release"
+  short_description: "Prepare, tag, verify, and publish releases"
+  default_prompt: "Use $github-release to prepare the next release of this repository."
+
+policy:
+  allow_implicit_invocation: true

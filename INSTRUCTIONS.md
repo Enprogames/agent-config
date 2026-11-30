@@ -86,6 +86,7 @@ Creating, editing, or reviewing a skill does not invoke that skill.
 - `source-grounded-research` — Investigate questions with authoritative, claim-appropriate sources and traceable evidence.
 - `github-actions-investigation` — Diagnose or fix GitHub Actions failures from a run, the latest pull request run, or a saved log.
 - `github-issue-triage` — Inspect GitHub issues, comments, and attachments, separating reported observations from hypotheses.
+- `github-release` — Prepare, tag, verify, and publish GitHub Releases by the repository's release process; ask before pushing tags or publishing.
 - `technical-document-authoring` — Draft, revise, or review source-grounded technical documentation for beginners and reference use.
 - `response-to-pdf` — Export a preceding response or supplied Markdown verbatim as a verified PDF; print only after fresh explicit approval.
 - `mermaid` — Render every Mermaid diagram you write or edit, fix failures, and inspect the rendered images before delivering it.
