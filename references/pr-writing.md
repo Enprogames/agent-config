@@ -30,10 +30,11 @@ such as Fix, Keep, Add, or Remove. Replace vague claims with the specific change
 
 ## Summaries
 
-- Start with two or three sentences explaining the problem, resulting behavior,
-  and reason for the change.
-- Follow with bullets for meaningful groups of changes. Use one or two sentences
-  per bullet: what changed and, when it is not obvious, why.
+- Open with the problem and how the change solves it. Use the workflow terms
+  reviewers know. Name the component responsible or the source of a value
+  when that detail explains the behavior.
+- Group related changes in bullets. If a general statement leaves the reader
+  guessing when it applies, give one concrete example from the workflow.
 - Mention test, documentation, and configuration changes when they matter to the
   reviewer. Do not report test runs or other verification results.
 - Describe the final change as the diff shows it. Keep simple PRs short.
