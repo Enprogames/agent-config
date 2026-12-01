@@ -3,7 +3,7 @@
 Follow the repository's PR instructions and template. Apply this style to its
 summary or equivalent section, preserving required title conventions, sections,
 and checklists. Without additional description requirements, use the summary
-alone as the PR description.
+alone as the PR description. Follow the [writing style](writing-style.md) as well.
 
 ## Before writing
 
@@ -32,14 +32,13 @@ such as Fix, Keep, Add, or Remove. Replace vague claims with the specific change
 
 - Start with two or three sentences explaining the problem, resulting behavior,
   and reason for the change.
-- Follow with bullets for meaningful groups of changes. Usually use two short
-  sentences per bullet: what changed, then its purpose or effect.
-- Include material test, documentation, and configuration changes where relevant.
-  Use technical names only when they help the reviewer.
-- Describe the final change and support claims with the diff and actual
-  verification. Keep simple PRs shorter; do not pad to meet sentence counts.
+- Follow with bullets for meaningful groups of changes. Use one or two sentences
+  per bullet: what changed and, when it is not obvious, why.
+- Mention test, documentation, and configuration changes when they matter to the
+  reviewer. Do not report test runs or other verification results.
+- Describe the final change as the diff shows it. Keep simple PRs short.
 
-## Illustrative example
+## Example 1: Feature fix
 
 **Title:** Keep unsaved edits when saving fails
 
@@ -54,3 +53,21 @@ This change preserves those edits and displays an error so the user can retry.
 - **Cover save and retry behavior.** Tests check that failed saves retain the
   draft and successful saves clear the unsaved state. They also cover successfully
   saving the retained draft on a later attempt.
+
+## Example 2: Short PR
+
+**Title:** Add tag-triggered release builds and download instructions
+
+Yarne has no downloadable builds yet. This adds a workflow that builds Windows,
+Linux, and macOS archives when a version tag is pushed and attaches them to a
+draft GitHub Release for a maintainer to review and publish.
+
+- Pushing a `v*` tag builds `yarne` for 64-bit Windows, 64-bit Linux, and Apple
+  Silicon macOS. Each archive contains the binary, `LICENSE`, and `README.md`.
+- The version is in `[workspace.package]` in the root `Cargo.toml`, and both
+  crates inherit it.
+- Added `#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]` to
+  `main.rs` so Windows release builds do not open a console window.
+- The README explains where to download Yarne and how to get past the
+  unsigned-binary warnings. `RELEASING.md` describes the steps for creating a
+  release.
