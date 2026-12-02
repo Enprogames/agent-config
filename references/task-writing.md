@@ -9,13 +9,19 @@ Describe the task from the start of the work. If writing it later, use the
 behavior the task was intended to change as the baseline. Follow any format
 the user or repository requires.
 
-- **Title** — Use an action verb and name the behavior or feature.
+- **Title** — Use an action verb and name the outcome in terms the team uses.
+  Include platform, pipeline, or test configuration details only when they
+  distinguish this task from similar work.
 - **Summary** — Use present tense to describe what happens, when it happens,
   and why it needs to change. State the requested work with verbs such as
-  "Add" or "Route."
+  "Add" or "Route." Name the affected application, command, or pipeline when
+  it helps the reader locate the problem.
 - **Design decisions** (when relevant) — State the agreed choices that affect
   implementation or verification. Mark consequential unresolved choices as open.
-- **Done when** — List observable outcomes and required verification.
+- **Done when** — List the observable outcomes that establish completion. When the
+  verification setup matters, name what performs the check and what it must
+  demonstrate. Avoid labels such as "a focused test." Give a supporting test
+  its own criterion only when it verifies a distinct requirement.
 
 ## Writing rules
 
