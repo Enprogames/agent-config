@@ -5,6 +5,13 @@ commit messages, documentation, and chat replies.
 
 - Use plain words such as "is", "creates", and "removes". Avoid idioms and
   jargon such as "cut a release" or "lives in".
+- Avoid "boundary" and "boundaries" in your own prose. Use them only when
+  quoting source text, giving an exact name the reader needs (such as `ErrorBoundary`),
+  or discussing the term itself at the user's request.
+- When a term could mean several things, say who does what, which value or
+  event changes the outcome, or which decision needs approval. For example,
+  replace "verify the boundary cases" with "check that the validator accepts
+  names with 19 or 20 characters and rejects a name with 21."
 - When a change is a short line of code, a setting, or a command, quote it
   instead of describing it.
 - Leave out what gives the reader nothing: facts visible in the diff, things
