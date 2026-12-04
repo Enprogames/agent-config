@@ -66,6 +66,8 @@ def desired_files(repo, agents):
         instruction, skills, custom_agents, header_name = AGENTS[agent]
         files = {instruction: instructions}
         references = Path(instruction).parent / "references"
+        if agent == "codex":
+            files[(references / "gpt_writing.py").as_posix()] = (repo / "codex/gpt_writing.py").read_bytes()
         for source in sorted((repo / "references").rglob("*")):
             if source.is_file() and IGNORED_DIRECTORIES.isdisjoint(source.relative_to(repo).parts):
                 relative = source.relative_to(repo / "references")

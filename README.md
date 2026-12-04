@@ -83,6 +83,31 @@ Each custom agent is a folder under `agents/` with a shared `instructions.md` an
 
 These are standard locations for local sessions. A custom Codex home, managed installation, cloud session, or container may need its own installation procedure. Runtime permissions, account credentials, model choices, conversation history, and machine-specific configuration stay outside this repository. Identical instructions do not guarantee identical behavior from different models.
 
+## Optional GPT writing guidance in local Codex
+
+Sync installs `~/.codex/references/gpt_writing.py` for Codex. To enable it, add
+these entries to your Codex user `config.toml` alongside any existing hooks.
+Replace the example path in both commands with the absolute installed path.
+On macOS or Linux, use your Python command and home path.
+
+```toml
+[[hooks.SessionStart]]
+[[hooks.SessionStart.hooks]]
+type = "command"
+command = 'python "C:/Users/YOUR_NAME/.codex/references/gpt_writing.py"'
+
+[[hooks.SubagentStart]]
+[[hooks.SubagentStart.hooks]]
+type = "command"
+command = 'python "C:/Users/YOUR_NAME/.codex/references/gpt_writing.py"'
+```
+
+Review and trust both hooks in `/hooks` (CLI) or Settings > Hooks (desktop),
+then start a fresh chat. The hook emits guidance only for reported model IDs
+starting with `gpt-`. Start an independent chat when changing model families.
+Resumed chats, forks, and subagents with inherited history can see prior text.
+Remove both config entries before syncing a version without the hook.
+
 ## Project-specific guidance
 
 Keep project build commands, architecture, and conventions in that project's `AGENTS.md`. A neighboring `CLAUDE.md` containing `@AGENTS.md` can import it explicitly for Claude Code.

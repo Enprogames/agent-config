@@ -5,6 +5,9 @@ commit messages, documentation, and chat replies.
 
 - Use plain words such as "is", "creates", and "removes". Avoid idioms and
   jargon such as "cut a release" or "lives in".
+- Use the name the reader will see in the code, UI, or documentation. Use that
+  name consistently. If two names refer to the same thing and both matter,
+  explain the connection once.
 - Avoid "boundary" and "boundaries" in your own prose. Use them only when
   quoting source text, giving an exact name the reader needs (such as `ErrorBoundary`),
   or discussing the term itself at the user's request.

@@ -1,6 +1,8 @@
 import contextlib
 import io
 import json
+import os
+import subprocess
 import sys
 from pathlib import Path
 import tempfile
@@ -20,6 +22,9 @@ class SyncTests(unittest.TestCase):
         self.repo.mkdir()
         self.home.mkdir()
         (self.repo / "INSTRUCTIONS.md").write_bytes(b"Shared preferences\n")
+        hook = Path("codex/gpt_writing.py")
+        (self.repo / hook.parent).mkdir()
+        (self.repo / hook).write_bytes((Path(__file__).resolve().parents[1] / hook).read_bytes())
         self.skill = self.repo / "skills" / "example" / "SKILL.md"
         self.skill.parent.mkdir(parents=True)
         self.skill.write_bytes(b"Example skill\n")
@@ -32,7 +37,7 @@ class SyncTests(unittest.TestCase):
             return sync(self.repo, self.home, agents or ["codex"], **options)
 
     def test_preview_does_not_create_installed_files_or_state(self):
-        self.assertEqual(self.run_sync(), 3)
+        self.assertEqual(self.run_sync(), 4)
         self.assertEqual(list(self.home.iterdir()), [])
 
     def test_collision_prevents_all_writes(self):
@@ -109,7 +114,7 @@ class SyncTests(unittest.TestCase):
                 generated = source / folder / "generated.txt"
                 generated.parent.mkdir()
                 generated.write_text("Generated\n")
-        self.assertEqual(self.run_sync(), 3)
+        self.assertEqual(self.run_sync(), 4)
 
     def add_custom_agent(self, instructions=b"Review carefully.\n"):
         folder = self.repo / "agents" / "critic"
@@ -144,6 +149,26 @@ class SyncTests(unittest.TestCase):
         self.add_custom_agent(b"Quote ''' here.\n")
         with self.assertRaises(ValueError):
             self.run_sync()
+
+    def test_gpt_writing_hook_is_codex_only_and_filters_the_model(self):
+        self.run_sync(agents=["codex", "claude", "antigravity", "antigravity-cli"], apply=True)
+        hook = self.home / ".codex/references/gpt_writing.py"
+        self.assertEqual(list(self.home.rglob("gpt_writing.py")), [hook])
+
+        def output(event):
+            return subprocess.check_output(
+                [sys.executable, str(hook)],
+                input=json.dumps(event, ensure_ascii=False).encode("utf-8"),
+                env={**os.environ, "PYTHONIOENCODING": "cp1252"},
+            ).decode("utf-8")
+
+        for model in ("gpt-6.2-sol", "gpt-6.2-astra"):
+            with self.subTest(model=model):
+                event = {"model": model, "cwd": "C:/Users/\u00c1lvaro"}
+                self.assertIn("Writing preferences for GPT models", output(event))
+        for event in ({"model": "claude-opus"}, {"model": "gemini-pro"}, {"model": None}, {}):
+            with self.subTest(event=event):
+                self.assertEqual(output(event), "")
 
     def test_selected_agents_receive_identical_bytes(self):
         self.run_sync(agents=["claude", "antigravity", "antigravity-cli"], apply=True)
