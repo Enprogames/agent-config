@@ -8,9 +8,6 @@ commit messages, documentation, and chat replies.
 - Use the name the reader will see in the code, UI, or documentation. Use that
   name consistently. If two names refer to the same thing and both matter,
   explain the connection once.
-- Avoid "boundary" and "boundaries" in your own prose. Use them only when
-  quoting source text, giving an exact name the reader needs (such as `ErrorBoundary`),
-  or discussing the term itself at the user's request.
 - When a term could mean several things, say who does what, which value or
   event changes the outcome, or which decision needs approval. For example,
   replace "verify the boundary cases" with "check that the validator accepts
