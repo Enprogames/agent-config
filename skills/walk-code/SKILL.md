@@ -1,22 +1,27 @@
 ---
-name: walk-change
-description: Explain a software change interactively and propose justified ways to reduce its scope or complexity. Explicit-only; use when the user invokes walk-change or agrees to use this workflow.
+name: walk-code
+description: Walk through existing code or a software change interactively. For changes, propose justified simplifications. Use only on explicit request or agreement.
 ---
 
-# Walk through a change
+# Walk through code
 
 Use only when explicitly requested or agreed. Explain and recommend; apply changes
 only when the user requests them.
 
-1. Establish the requested comparison and story goal from available context.
+1. For existing code, identify the behavior the user wants to understand and its entry point.
+   For a change, establish the requested comparison and story goal from available context.
    Identify acceptance criteria and exclusions, and distinguish a disposable PoC
    from a change intended to merge. Keep committed, staged, and unstaged changes
    distinct where relevant; ask about missing context only when it affects the advice.
-2. Inspect the diff and relevant surrounding code. Begin with a compact annotated
-   hierarchy of files, classes, and functions, then trace the important execution
-   flow and failure behavior. Explain what each changed component contributes.
+2. Inspect the relevant code. Follow the shared instructions' `references/implementation-outlines.md`
+   for the annotated hierarchy and execution trace. Include important failure behavior.
+   For a change, inspect the diff and surrounding code, show where behavior differs,
+   and explain what each changed component contributes.
 3. Walk through coherent portions, pausing for questions before continuing unless
    the user requests the complete walkthrough at once.
+
+For change walks only, assess scope and complexity.
+
 4. For each useful cut, identify its location, what it enables, the specific removal
    or simpler alternative, dependencies, and consequences. Separate necessary fixes,
    optional simplifications, and independent follow-ups.

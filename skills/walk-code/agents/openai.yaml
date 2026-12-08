@@ -1,0 +1,7 @@
+interface:
+  display_name: "Walk Through Code"
+  short_description: "Walk through existing code or a change"
+  default_prompt: "Use $walk-code to walk me through this code one section at a time."
+
+policy:
+  allow_implicit_invocation: false

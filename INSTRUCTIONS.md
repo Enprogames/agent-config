@@ -94,7 +94,7 @@ Creating, editing, or reviewing a skill does not invoke that skill.
 - `compare-implementations` — **Explicit-only:** compare two independent implementations in temporary worktrees, or three on request; recommend candidates for approval without applying them.
 - `review-docs` — Review requested documents for concrete quality problems and check how agents find and load instructions or skills. Review by default; edit when requested.
 - `commit-staged` — Inspect staged changes, suggest technical one-line commit messages, and commit only when requested.
-- `walk-change` — **Explicit-only:** walk through a change interactively and propose justified scope reductions or simplifications.
+- `walk-code` — **Explicit-only:** walk through existing code or a change interactively. For changes, propose justified scope reductions or simplifications.
 - `review-code` — Review a requested software change for concrete bugs, unmet requirements, and unnecessary complexity, separating defects from optional improvements.
 - `source-grounded-research` — Investigate questions with authoritative, claim-appropriate sources and traceable evidence.
 - `github-actions-investigation` — Diagnose or fix GitHub Actions failures from a run, the latest pull request run, or a saved log.
