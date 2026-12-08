@@ -106,5 +106,35 @@ important failure. For other explanations, add a walkthrough, sequence diagram,
 state model, or worked example only when the annotations do not explain the
 execution clearly. Place these details immediately after the relevant tree.
 
+For a walkthrough, name the scenario and include the revision when it matters.
+Start at the entry point and follow calls in execution order. Use an indented
+`text` block when it makes the path easier to read. Put important effects
+beside each step, explain why a relevant step is skipped, and end with what
+the caller or user observes. Label proposed paths explicitly.
+
+Example from SSR's C++/CLI `SizeSelection/Form1.h` at `537bf6154acf`. One
+active cassette has exposure left, analysis succeeds, and current checking is on.
+
+```text
+Form1::TaskImageActivePlates(true)
+  ImageScheduledCassette(i, analyze)
+    beforePause = GetState(timedSlot)  save the operation that imaging will interrupt
+    PauseAsync(timedSlot, ...)         wait for this cassette to stop
+    RequestDeckRefresh()               ask the UI thread to refresh the deck display
+    CaptureAndAnalyzeCassette(...)
+      CaptureCassetteImages(...)       capture blue, then red
+      AnalyzeCassetteImages(...)       pass both images to BandsTracker::AnalyzePlate(...)
+    if imagingCompleted && !userWantsToPause
+      RestartInterruptedCassette(cassetteIndex, beforePause)
+        resume still-running channels at their prior duty for the exposure left
+      RequestDeckRefresh()             ask the UI thread to refresh the deck display again
+  PauseSystem() → UnPauseSystem()      after imaging all active cassettes, recalculate their operations
+    PrepareAlignmentRequests(...)      CheckCassetteCurrents(...) measures current when enabled
+    ApplyElectrophoresisRequests(...)  start the recalculated operations
+```
+
+The cassette can resume its interrupted operation before the current check.
+Both display refreshes are queued, so imaging does not wait for a repaint.
+
 Start with the hierarchy, then expand the difficult parts. Do not repeat
 the same information in several formats.

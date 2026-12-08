@@ -10,6 +10,10 @@
 - When drafting or revising a task, read [task-writing guidance](references/task-writing.md). Default to a pre-implementation task description, even if the work has already started or finished. Write a plain, concrete title and state the problem, requested change, relevant agreed design decisions, and observable completion checks. Keep progress updates in comments.
 - Follow [PR writing guidance](references/pr-writing.md) when drafting or revising PR titles and summaries. Preserve repository-required formats and sections; without additional description requirements, use the summary as the full description.
 - Begin implementation descriptions with a compact, annotated hierarchy of the relevant files, classes, and functions. Show each element's purpose and important behavior beside it. Follow [implementation outline guidance](references/implementation-outlines.md), and expand execution details when the hierarchy alone is insufficient.
+  When asked how code runs, or when call order, a branch, or a state change
+  matters to the answer, trace a concrete execution path. Show calls with the
+  arguments that matter, `(...)` for omitted arguments, or `()` for a call
+  with no arguments.
 - For SSR design or implementation work, if `C:\repos\ssr-personal-docs\README.md` exists, consult its index and read the relevant plans. Distinguish approved decisions from proposals and pending implementation.
 - Write code the user can understand, debug, and maintain.
 - In class definitions, put public methods before private methods. Apply this order in new classes and when adding or moving methods. Follow the repository's conventions for other members.
