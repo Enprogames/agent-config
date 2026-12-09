@@ -50,3 +50,39 @@ For change walks only, assess scope and complexity.
    get agreement before changing accepted requirements.
 6. Reduce unnecessary scope and complexity rather than chasing line count.
    Do not invent cuts; say when no useful cuts remain.
+
+## Walkthrough examples
+
+From `ExtractSample(...)` in SSR's `SizeSelection/Form1.h` at `537bf6154acf`.
+
+**Current correction.** The shorthand `previousCurrent / measuredCurrent` leaves the reader to guess what changes.
+The trace names the call that supplies the reading and shows how its caller uses it.
+
+```text
+ExtractSample(...)
+  MeasureCurrentsAndLeaveOff(channelsToOperateOn, interrupted)  returns a reading for each lane
+  If lane A's current falls from 1.0 to 0.8 mA, its 40 s of remaining band time becomes 50 s (40 × 1.0/0.8).
+```
+
+**Reference lane.** The shorthand “choose longest remaining band time” omits what is selected and why.
+Showing the decision under `ExtractSample(...)` explains the duty requested for both lanes.
+
+```text
+ExtractSample(...)
+  A needs 50 s of band exposure and B needs 45 s. A becomes the reference at 100% duty.
+  B requests 90% duty (45/50) so both lanes can run for the same interval.
+```
+
+**Overtime restart.** The summary “both calls restart the group” hides an extra hardware measurement.
+Showing the arguments explains why only the overtime call measures current inside this helper.
+
+```text
+Periodic update after measuring current
+  ApplyICFExtractionPlan(..., interrupted->BeforePause, ...)  skip the extra measurement
+Overtime restart after a global pause
+  ApplyICFExtractionPlan(..., nullptr, 0)
+    If current checking is enabled and the planned duration is positive:
+      MeasureCassetteCurrent(slot, mask, false)  measure with the cassette already paused
+      ValidateCassetteCurrents(...)              check the readings against the requested electrodes
+      AlignmentPlanner::Calculate(...)           recompute duration using confirmed exposure after the pulse
+```
