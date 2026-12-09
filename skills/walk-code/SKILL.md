@@ -15,6 +15,11 @@ only when the user requests them.
    distinct where relevant; ask about missing context only when it affects the advice.
 2. Inspect the relevant code. Follow the shared instructions' `references/implementation-outlines.md`
    for the annotated hierarchy and execution trace. Include important failure behavior.
+   When several calls interact, show a compact trace of the actual calls in execution order
+   before expanding the details. Under the call that performs an inline calculation or
+   decision, explain in plain language which values it uses and what the result changes.
+   Trace helpers far enough to show hardware operations or state changes that affect the next step.
+   When the same helper is called with different arguments, check whether those arguments change which operations it performs.
    For a change, inspect the diff and surrounding code, show where behavior differs,
    and explain what each changed component contributes.
 3. Walk through coherent portions, pausing for questions before continuing unless
