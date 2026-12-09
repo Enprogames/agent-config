@@ -22,8 +22,22 @@ only when the user requests them.
    When the same helper is called with different arguments, check whether those arguments change which operations it performs.
    For a change, inspect the diff and surrounding code, show where behavior differs,
    and explain what each changed component contributes.
-3. Walk through coherent portions, pausing for questions before continuing unless
-   the user requests the complete walkthrough at once.
+3. **Show the source you are explaining.** For each portion of the walk, name the file
+   and function, then paste the smallest complete source block that demonstrates the
+   behavior into a language-tagged fenced code block in the chat. Copy the lines
+   verbatim from the revision being discussed. Preserve the full condition, its body,
+   and any `else` branch that affects the outcome. Keep every line within the excerpt.
+   Show a whole function when its behavior depends on the whole body.
+
+   When the behavior depends on code in another location, show that code in a separate
+   labeled block. For example, if one block computes a value and a later block tests
+   it, show both as you reach them. Use file links alongside the excerpts so the reader
+   can open the surrounding source.
+
+   After each block, explain how the relevant inputs lead to the observed result.
+   Pause for questions after one coherent behavior unless the user asks for the whole
+   walk at once. If the user asks for brevity, shorten the explanation or cover fewer
+   behaviors per turn. Keep each source block complete.
 
 For change walks only, assess scope and complexity.
 
