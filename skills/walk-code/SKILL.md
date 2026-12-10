@@ -1,12 +1,13 @@
 ---
 name: walk-code
-description: Walk through existing code or a software change interactively. For changes, propose justified simplifications. Use only on explicit request or agreement.
+description: Simplify proposed code changes before presenting the exact diff for approval. Explain existing code or review an existing diff on request.
 ---
 
 # Walk through code
 
-Use only when explicitly requested or agreed. Explain and recommend; apply changes
-only when the user requests them.
+For a proposed change, follow the shared preview and approval instructions.
+For a request to explain existing code, focus on how it behaves. Suggest
+simplifications to that code only when the user asks for them.
 
 1. For existing code, identify the behavior the user wants to understand and its entry point.
    For a change, establish the requested comparison and story goal from available context.
@@ -22,7 +23,24 @@ only when the user requests them.
    When the same helper is called with different arguments, check whether those arguments change which operations it performs.
    For a change, inspect the diff and surrounding code, show where behavior differs,
    and explain what each changed component contributes.
-3. **Show the source you are explaining.** For each portion of the walk, name the file
+3. **Simplify your candidate before presenting it.** Keep each addition only
+   when you can explain what the task requires it to do. For a fallback,
+   identify the supported caller and failure that reaches it. For an
+   abstraction, name the decision or complexity it takes away from its
+   callers. For each test, identify the distinct behavior a regression
+   would break. Cut additions you cannot justify, then check that the
+   simplified candidate still meets the requirements through the real callers.
+   Present optional additions separately only when their benefit warrants
+   the user's attention. Include them only with explicit approval.
+
+   Walk through the exact diff, including every changed line in tests and
+   supporting files. Explain each change and the complexity it retains.
+   Pause after each coherent change unless the user requests the whole
+   walkthrough. "Continue" advances the walkthrough. Apply the exact patch
+   only on explicit request. If a check or review requires another edit,
+   explain why and walk through the revised patch before applying it.
+
+   **For existing code, show the source you are explaining.** For each portion of the walk, name the file
    and function, then paste the smallest complete source block that demonstrates the
    behavior into a language-tagged fenced code block in the chat. Copy the lines
    verbatim from the revision being discussed. Preserve the full condition, its body,
@@ -39,7 +57,7 @@ only when the user requests them.
    walk at once. If the user asks for brevity, shorten the explanation or cover fewer
    behaviors per turn. Keep each source block complete.
 
-For change walks only, assess scope and complexity.
+When asked to review an existing diff for simplifications:
 
 4. For each useful cut, identify its location, what it enables, the specific removal
    or simpler alternative, dependencies, and consequences. Separate necessary fixes,

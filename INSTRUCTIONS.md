@@ -47,6 +47,11 @@
 
 ## Proposed changes and approval
 
+- Before changing code in the user's working tree, use `walk-code` in chat.
+  A request to implement a feature, fix a bug, or follow an approved plan
+  authorizes preparing the proposal. Walk through the complete exact diff
+  and wait for explicit approval to apply it. This also applies to edits
+  discovered during implementation, testing, or review.
 - Requests solely for recommendations or explanations are read-only. A
   request to preview a change or show its proposed diff authorizes drafting and
   verification in an isolated candidate, including temporary worktree setup
@@ -94,7 +99,7 @@ Creating, editing, or reviewing a skill does not invoke that skill.
 - `compare-implementations` — **Explicit-only:** compare two independent implementations in temporary worktrees, or three on request; recommend candidates for approval without applying them.
 - `review-docs` — Review requested documents for concrete quality problems and check how agents find and load instructions or skills. Review by default; edit when requested.
 - `commit-staged` — Inspect staged changes, suggest technical one-line commit messages, and commit only when requested.
-- `walk-code` — **Explicit-only:** walk through existing code or a change interactively. For changes, propose justified scope reductions or simplifications.
+- `walk-code` — Before applying code changes, simplify the candidate to what the task requires, then walk through the exact diff and justify the remaining complexity. When asked to explain existing code, explain its behavior.
 - `review-code` — Review a requested software change for concrete bugs, unmet requirements, and unnecessary complexity, separating defects from optional improvements.
 - `source-grounded-research` — Investigate questions with authoritative, claim-appropriate sources and traceable evidence.
 - `github-actions-investigation` — Diagnose or fix GitHub Actions failures from a run, the latest pull request run, or a saved log.

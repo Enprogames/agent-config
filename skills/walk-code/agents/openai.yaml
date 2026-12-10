@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $walk-code to walk me through this code one section at a time."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true
