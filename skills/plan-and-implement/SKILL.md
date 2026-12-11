@@ -9,7 +9,7 @@ Help the user create code they understand and can maintain. Significant behavior
 
 ## Explicit activation only
 
-Use this workflow only when the user explicitly requests it or agrees to a recommendation to use it. You may recommend it, but wait for agreement before starting the workflow or creating its planning document. Ordinary implementation requests and preferences for understandable code are not invocation.
+Use this workflow only when the user explicitly requests it or agrees to a recommendation to use it. You may recommend it, but wait for agreement before starting the workflow. Ordinary implementation requests and preferences for understandable code are not invocation.
 
 Creating, editing, or reviewing this skill does not invoke it. Treat its contents as material being authored or reviewed in those tasks; do not apply its process to the authoring task unless the user separately requests that.
 
@@ -17,15 +17,17 @@ Once explicitly chosen for a feature, continue the workflow through its approved
 
 ## One combined document
 
-Maintain one feature document with the code and branch: IMPLEMENTATION_PLAN.md, or the project's existing equivalent. Keep the goal, specification, design decision register, implementation outline, proposed revisions, progress, verification, and deferred improvements together.
+Only the user creates or edits the saved implementation plan, including its decisions and checkboxes. Draft the initial plan in chat using [the plan template](assets/IMPLEMENTATION_PLAN.md). For an update, read the current plan and give the user only the affected wording and where it belongs, even when asked to save or update the file.
 
-Read [assets/IMPLEMENTATION_PLAN.md](assets/IMPLEMENTATION_PLAN.md) when creating a plan. Adapt that template to the feature; do not create separate specification or decision-register documents.
+Use four default sections: Goal, Design decisions, Proposed implementation, and TODO and acceptance checks. On revision, retain the reader-approved format and unaffected decisions.
+
+For a brief plan, cut repetition first. Keep details that change who owns a decision, what a caller does, or how success or failure is checked. Use a concrete example when two plausible readings would lead to different behavior. Follow any length limit the user gives.
 
 Every instruction document, including this skill and the combined plan, must be at most 300 lines, counting blank lines, headings, and frontmatter. Condense wording and duplication without silently discarding accepted requirements or decisions. If essential content cannot fit, pause and propose a simpler document or narrower scope. Do not split the combined plan to bypass the limit.
 
 ## 1. Confirm the goal and investigate
 
-Restate the requested outcome, observable acceptance criteria, and exclusions. An unambiguous user request may already establish these; do not ask for redundant confirmation.
+Write the goal as short scope bullets. Lead with the observable outcome for the user or caller. Name each important new abstraction, the decision it owns, and the existing callers that will use it. Name an existing component whose job matters. Give an explicitly excluded abstraction its own scope bullet. When revising a plan, carry accepted goal bullets forward verbatim unless the user changes their wording or scope. Edit only the affected bullets.
 
 Inspect the relevant existing code and project instructions before proposing a design. Explain the current behavior, conventions, dependencies, and ownership that matter. Distinguish observed facts from assumptions and unresolved questions. Investigation is read-only unless an experiment is separately authorized.
 
@@ -33,13 +35,15 @@ Inspect the relevant existing code and project instructions before proposing a d
 
 Apply the shared advice-and-decisions agreement while comparing approaches. Establish the required normal and failure behavior, supported environments, and relevant compatibility, timing, retry, recovery, or cancellation rules. Explain meaningful alternatives; do not invent policies for hypothetical circumstances.
 
-Record each significant choice, its basis and tradeoffs (including important assumptions and accepted downsides), status, and approval reference. Use Proposed, Approved, or Superseded. Add a reconsideration trigger only when there is a concrete one.
-
-Record explicit user choices as Approved and proposals as Proposed. Preserve unrelated implementation approvals and review checkpoints. Resolve open choices before implementing behavior that depends on them.
+Keep each consequential choice, its rationale or accepted tradeoff, its status, and its approval source together in one decision row. Use **Agreed** for an explicit user choice or approved requirement, **Proposed** for a recommendation, **Open** for an unresolved choice, and **Superseded** for a replaced agreement. Refer to the row from a dependent step when needed. Implement only approved work.
 
 ## 3. Agree on the implementation outline
 
-Before drafting the outline, read the implementation-outline guide referenced by the shared instructions. Link each planned change to its acceptance criteria or approved decisions, and justify new abstractions or dependencies with a current need.
+Read the implementation-outline guide referenced by the shared instructions. Use its Parnas and Ousterhout questions when assigning responsibilities. Name the file, owner, actual calls, and behavior-changing arguments. Mark proposed names. Put a concrete detail beside its owner when omitting it could lead to a different implementation.
+
+For each behavior the change introduces or must preserve, write a one-line acceptance check: concrete starting condition → expected result. Put each check beside its related TODO and state it once.
+
+Start a separate checkbox for each independently testable behavior. A step covering several cases may instead have one indented bullet per check. Before returning a revision, split any checkbox paragraph that combines several cases and verify that each tree entry still has its status cue. For a blocked step, point to the open decision row.
 
 Agree on small implementation steps and review checkpoints. Obtain approval of the outline before coding. Existing explicit approval covers the decisions and steps it actually describes; a broad request to finish a feature does not approve unspecified design choices.
 
@@ -57,14 +61,14 @@ Apply the shared agreement's reconsideration and pause boundaries. Continue unaf
 
 Explain the discovery with evidence, affected decision and impact (including whether work is blocked), recommended revision and tradeoffs, and exact approval needed. Present each point once, using the clearest format. Add a walkthrough only when needed to explain execution.
 
-Record the proposal separately from the current approved specification and outline. Investigation and drafting do not authorize implementation of the revision, and silence is not approval.
+Flag the gap when you discover it and propose exact wording in chat. Investigation and drafting do not authorize implementation of the revision, and silence is not approval.
 
-After the user selects a revision, update the affected specification and outline, record approval, and mark replaced decisions Superseded.
+After the user selects a revision, give the user the agreed decision row and any affected outline text in chat. Identify any superseded row. Explicit approval in chat settles that choice even before the user updates the file.
 
-## Verify and keep the document current
+## Verify and report progress
 
 Use checks appropriate to the approved change. Preserve necessary safeguards. Inspect the diff for confusing control flow, unnecessary layers, speculative behavior, and changes outside the outline.
 
 Walk through the implemented behavior using the agreed examples. Ensure the user can trace the change to its decisions and understand who owns each responsibility. Passing tests alone does not establish that the design is understandable.
 
-Record actual progress, verification, limitations, and deferred improvements in the combined document. Give each deferred improvement a concrete future requirement or observed problem that would justify it; recording it does not authorize implementation.
+Report completed TODOs, actual verification, and limitations in chat with wording the user can add beside the step. Add a revision or deferred item only when one exists. Give a deferred item the observed problem or future requirement that would justify it.

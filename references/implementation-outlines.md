@@ -1,8 +1,7 @@
 # Compact implementation outlines
 
-Begin an implementation explanation with an annotated tree. Give the reader
-a quick structural overview containing enough behavior to understand what
-each part does.
+Begin the implementation section with an annotated tree. A plan may first
+state its goal and agreed, proposed, or open decisions.
 
 Use this format in chat and in implementation plans. It does not require
 creating a planning document or activating the plan-and-implement skill.
@@ -11,7 +10,7 @@ creating a planning document or activating the plan-and-implement skill.
 
 Arrange entries by containment:
 
-- File
+- Project-relative file path (group by project when several are involved)
   - Class, when applicable
     - Function or method
 
@@ -35,8 +34,9 @@ Render the hierarchy as nested Markdown lists outside fenced code blocks.
 Use bold inline-code names for files, classes, and functions. Keep explanations
 in normal text, with bold annotation labels such as Calls, Success, and Failure.
 
-For proposed or mixed outlines, use consistent status cues: 🟢 **[new]**, 🟡 **[modify]**, 🔴 **[remove]**,
-and ⚪ **[context]**. When using status cues, retain their text labels; color is supplementary.
+In a proposed or mixed outline, mark each file, class, and function entry,
+including children: 🟢 **[new]**, 🟡 **[modify]**, 🔴 **[remove]**, or ⚪ **[context]**.
+Keep the text label beside the color.
 Use standard Markdown rather than renderer-specific HTML/CSS or ANSI colors.
 
 ## Annotations
@@ -52,6 +52,25 @@ Add relevant details beside the entry:
 Explain shared responsibilities once, beside their owner. Use short phrases
 and omit empty or irrelevant fields. Keep meaningful names consistent
 throughout the explanation.
+
+Use two questions when proposing an abstraction:
+
+- **Parnas:** Which changeable design decision should this component own?
+  Which callers would otherwise repeat it?
+- **Ousterhout:** What must callers supply, know, or do to use it correctly?
+  Which calculations, state changes, or side effects can the component handle internally?
+
+Write the answers into the goal or tree where they explain a choice. Give
+each symbol one short phrase. Expand only when leaving out a detail would
+let a reviewer infer the wrong owner, call, result, or failure behavior.
+For a new abstraction, put the operation a caller will use under its class.
+At the caller, show that call with the arguments that change its behavior.
+Mark an unsettled method name as proposed. Use the project's actual call syntax.
+
+| Too vague | Concrete | Why |
+| --- | --- | --- |
+| Coordinate saving. | A new `DraftSaver` decides when the editor may clear its draft. | Identifies the new owner and its decision. |
+| The editor processes the result. | `DocumentEditor.save()` calls `draftSaver.confirmSaved(revision)` after the server accepts the write. | Names the proposed call and the condition that permits it. |
 
 Prefer concrete descriptions such as "preserves the draft and displays
 SaveError" over broad phrases such as "handles failures."
@@ -101,10 +120,10 @@ Make waiting, deferred work, callbacks, and consequential state changes
 explicit whenever they affect understanding. A label such as "process"
 or "make room" does not explain those effects.
 
-For formal implementation plans, walk through one normal operation and one
-important failure. For other explanations, add a walkthrough, sequence diagram,
-state model, or worked example only when the annotations do not explain the
-execution clearly. Place these details immediately after the relevant tree.
+In a plan, put observable normal and relevant failure outcomes beside their
+TODOs. Add a short execution trace after the tree only when the entries and
+checks leave an important interaction unclear. In other explanations, use a
+walkthrough, diagram, or worked example when the annotations need one.
 
 For a walkthrough, name the scenario and include the revision when it matters.
 Start at the entry point and follow calls in execution order. Use an indented
