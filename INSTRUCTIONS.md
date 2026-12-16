@@ -63,9 +63,14 @@
   for isolation, verification, and cleanup.
 - Present change walkthroughs in chat. Start with a compact map of affected
   files and symbols. Give each logical group a heading, a short explanation,
-  and one fenced `diff` block. Aim for one screen per group, roughly 20 to 30
-  diff lines or fewer when they wrap. Label continuations and use numbered
-  chat installments when needed.
+  and one fenced `diff` block.
+  Include at least five unchanged lines of context before and after each
+  change where available (`git diff -U5`). Expand the context as needed to
+  show relevant enclosing functions, conditions, loops, and surrounding logic.
+  Never reduce diff context to shorten a walkthrough unless explicitly
+  requested. Prioritize comprehension over compactness. Split lengthy
+  walkthroughs into logical sections or numbered chat installments while
+  preserving the surrounding context.
   Show the complete, exact unified diff for a proposal, including tests,
   documentation, configuration, additions, deletions, and renames. Preserve
   patch headers and all hunks across chunks. Export a report or patch only on

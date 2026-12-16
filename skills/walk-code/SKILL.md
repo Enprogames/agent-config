@@ -40,6 +40,19 @@ simplifications to that code only when the user asks for them.
    only on explicit request. If a check or review requires another edit,
    explain why and walk through the revised patch before applying it.
 
+   **Show sufficient surrounding context.** Follow the shared diff context
+   requirements. A reader should be able to understand where a change occurs,
+   what leads into it, and what happens afterward without opening the source
+   file.
+
+   Prefer showing the entire enclosing function when reasonably short. For
+   longer functions, include enough surrounding code to understand the relevant
+   control flow, variable initialization, and subsequent use of changed values.
+   Use `git diff -W` or increase unified diff context where appropriate.
+
+   If the user requests brevity, shorten the explanation before reducing
+   source context.
+
    **For existing code, show the source you are explaining.** For each portion of the walk, name the file
    and function, then paste the smallest complete source block that demonstrates the
    behavior into a language-tagged fenced code block in the chat. Copy the lines
