@@ -40,7 +40,8 @@ owner when that owner's lifetime ends.
 
 Return `Task` or `Task<T>` for asynchronous operations where possible; reserve
 `async void` for callbacks whose required signature returns `void`, such as
-event handlers. Await work and propagate supported cancellation. Background
+event handlers. Await work. Accept and propagate a `CancellationToken` when a
+caller can cancel the operation; do not add cancellation that no caller uses. Background
 work needs an owner, a defined lifetime, and a way to observe failures.
 Do not block the UI thread with `.Result`, `.Wait()`, or equivalent synchronous
 waits on asynchronous work.

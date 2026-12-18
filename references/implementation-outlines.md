@@ -53,12 +53,16 @@ Explain shared responsibilities once, beside their owner. Use short phrases
 and omit empty or irrelevant fields. Keep meaningful names consistent
 throughout the explanation.
 
-Use two questions when proposing an abstraction:
+Use three questions when proposing an abstraction:
 
 - **Parnas:** Which changeable design decision should this component own?
   Which callers would otherwise repeat it?
 - **Ousterhout:** What must callers supply, know, or do to use it correctly?
-  Which calculations, state changes, or side effects can the component handle internally?
+  Which calculations, state changes, or side effects that current callers face
+  can the component handle internally?
+- **Current use:** Which callers use it today, from which threads, and with
+  what cancellation and lifetime? Which supported behavior does no current
+  caller need?
 
 Write the answers into the goal or tree where they explain a choice. Give
 each symbol one short phrase. Expand only when leaving out a detail would

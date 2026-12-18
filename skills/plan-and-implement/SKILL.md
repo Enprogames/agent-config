@@ -35,11 +35,13 @@ Inspect the relevant existing code and project instructions before proposing a d
 
 Apply the shared advice-and-decisions agreement while comparing approaches. Establish the required normal and failure behavior, supported environments, and relevant compatibility, timing, retry, recovery, or cancellation rules. Explain meaningful alternatives; do not invent policies for hypothetical circumstances.
 
+For a stateful or asynchronous component, add a decision row for its caller contract: whether calls can overlap, which threads call it, whether callers cancel, and when it is disposed. Trace each answer to a current caller. Support a case that no current caller produces only through an Agreed row that states the extra complexity.
+
 Keep each consequential choice, its rationale or accepted tradeoff, its status, and its approval source together in one decision row. Use **Agreed** for an explicit user choice or approved requirement, **Proposed** for a recommendation, **Open** for an unresolved choice, and **Superseded** for a replaced agreement. Refer to the row from a dependent step when needed. Implement only approved work.
 
 ## 3. Agree on the implementation outline
 
-Read the implementation-outline guide referenced by the shared instructions. Use its Parnas and Ousterhout questions when assigning responsibilities. Name the file, owner, actual calls, and behavior-changing arguments. Mark proposed names. Put a concrete detail beside its owner when omitting it could lead to a different implementation.
+Read the implementation-outline guide referenced by the shared instructions. Use its Parnas, Ousterhout, and current-use questions when assigning responsibilities. Name the file, owner, actual calls, and behavior-changing arguments. Mark proposed names. Put a concrete detail beside its owner when omitting it could lead to a different implementation.
 
 For each behavior the change introduces or must preserve, write a one-line acceptance check: concrete starting condition → expected result. Put each check beside its related TODO and state it once.
 
@@ -67,7 +69,7 @@ After the user selects a revision, give the user the agreed decision row and any
 
 ## Verify and report progress
 
-Use checks appropriate to the approved change. Preserve necessary safeguards. Inspect the diff for confusing control flow, unnecessary layers, speculative behavior, and changes outside the outline.
+Use checks appropriate to the approved change. Preserve necessary safeguards. Inspect the diff for confusing control flow, unnecessary layers, speculative behavior, and changes outside the outline. Speculative behavior includes handling overlapping calls, cancellation, or lifetimes outside the agreed caller contract.
 
 Walk through the implemented behavior using the agreed examples. Ensure the user can trace the change to its decisions and understand who owns each responsibility. Passing tests alone does not establish that the design is understandable.
 

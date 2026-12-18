@@ -13,6 +13,7 @@ Specification: [approval status and source]. Implementation outline: [approval s
 
 | Status | Decision or question | Reason / approval source |
 | --- | --- | --- |
+| Agreed | [Component] caller contract: [overlapping calls, calling threads, cancellation, disposal]. | [Current caller that establishes each answer.] |
 | Agreed | [Explicit behavior or constraint.] | [Why this choice was accepted. Who approved it, or which requirement establishes it?] |
 | Proposed | [Recommended owner or behavior.] | [Why it helps; approval pending.] |
 | Open | [Concrete question.] | [Which operation depends on the answer?] |
