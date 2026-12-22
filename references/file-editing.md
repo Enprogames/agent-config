@@ -51,18 +51,26 @@ staged.
 
 ### Prepare and verify the candidate
 
-Use the files as they exist on disk as the baseline unless the
-user requests another comparison. Use a task-owned temporary workspace. For
-Git, default to a detached worktree and record its absolute path and starting
-commit. Copy in the relevant working-file edits and any needed untracked
+For Git, default to a detached worktree. Record its absolute path and
+starting commit. Copy in relevant working-file edits and needed untracked
 inputs. Diff against that snapshot so the patch contains only the proposal.
 Keep the original checkout and index intact.
 
-Run the relevant build and targeted tests for code changes,
-including applicable existing tests and any tests added or changed. Use the
-project's applicable checks for other changes. Isolate writable test state
-and build outputs. Report the checks, results, and limitations for the final
-candidate.
+Apply the candidate in the temporary workspace. Isolate build outputs and
+writable test state, including fixture configuration and data. Resolve
+in-scope test failures and review findings there and recheck affected behavior.
+
+### Choose verification proportional to the change
+
+Exercise the affected behavior directly when practical. If focused tests
+establish it, skip a slow full suite unless the project requires it. Expand
+coverage when more callers are affected, checks fail or important uncertainty
+remains. Reuse results only when the candidate, relevant dependencies and
+test conditions are unchanged.
+
+If execution is blocked, inspect the relevant code paths and run available
+static checks. Explain the blocker and distinguish those results from
+behavior verified by execution.
 
 ### Preserve the verified patch
 
@@ -84,36 +92,28 @@ asked to keep. Verify the directory is gone and, for Git, the registration is
 absent from `git worktree list --porcelain`. Report the result. If cleanup is
 blocked, give the exact path, what remains, and why.
 
-### Recheck before applying
+### Recheck before applying to the user’s working tree
 
-"Apply these changes" authorizes the proposed diff.
-Check that it still applies to the intended checkout and preserves any
-intervening edits. If a necessary extra change is discovered, explain why and
-show the revised complete proposal for approval before applying the deviation.
+Check that the approved patch still applies to the intended checkout and
+preserves intervening edits and staged content. If it must change, follow
+the shared approval rules for a revised diff. Run the agreed checks after
+applying the patch.
 
 ## Applying changes "as planned"
 
 **Request:** "Edit the current working tree files as planned."
 
-**Expected:** Identify the specific patch or plan being approved from the
-conversation and proceed without redundant confirmation. This request can
-itself grant approval; separate approval wording is not required.
+Identify what the user approved.
 
-If the user is approving a complete diff, apply those exact edits. Calling
-them "planned changes" does not authorize an alternative implementation.
+- **Complete diff.** If the request clearly refers to the presented patch,
+  apply those exact edits without asking again.
+- **Implementation plan only.** Prepare and verify the code in isolation.
+  Follow the agreed design, scope and review checkpoints. Resolve routine
+  details within the plan and leave deferred alternatives out. Use `walk-code`
+  to obtain approval of the complete diff before editing the user's checkout.
 
-If the user is approving an implementation plan without a complete diff,
-follow its specified behavior, design, scope, and review checkpoints. Resolve
-routine coding details within those boundaries. Proposed or deferred
-alternatives remain unapproved.
-
-If the conversation leaves materially different plans as plausible referents,
-ask which one the user means before making dependent edits.
-
-Edit the current working files, preserving existing user edits and staged
-content. Run the agreed checks. If completing the work requires departing
-from the applicable approval, explain why and obtain approval for the
-revision before applying that deviation.
+If materially different plans or patches could match the request, clarify
+which one the user means before making dependent edits.
 
 ## Using these examples
 

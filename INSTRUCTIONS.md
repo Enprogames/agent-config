@@ -50,46 +50,31 @@
 
 ## Proposed changes and approval
 
-- Before changing code in the user's working tree, use `walk-code` in chat.
-  A request to implement a feature, fix a bug, or follow an approved plan
-  authorizes preparing the proposal. Walk through the complete exact diff
-  and wait for explicit approval to apply it. This also applies to edits
-  discovered during implementation, testing, or review.
-- Requests solely for recommendations or explanations are read-only. A
-  request to preview a change or show its proposed diff authorizes drafting and
-  verification in an isolated candidate, including temporary worktree setup
-  and cleanup. Honor explicit restrictions on file edits. Keep the user's
-  checkout, index, live services, production data, and hardware outside the
-  preview.
-- Use the current working files as the baseline unless the user requests
-  another comparison. Follow [preview guidance](references/file-editing.md#previewing-changes-before-approval)
-  for isolation, verification, and cleanup.
-- Present change walkthroughs in chat. Start with a compact map of affected
-  files and symbols. Give each logical group a heading, a short explanation,
-  and one fenced `diff` block.
-  Include at least five unchanged lines of context before and after each
-  change where available (`git diff -U5`). Expand the context as needed to
-  show relevant enclosing functions, conditions, loops, and surrounding logic.
-  Never reduce diff context to shorten a walkthrough unless explicitly
-  requested. Prioritize comprehension over compactness. Split lengthy
-  walkthroughs into logical sections or numbered chat installments while
-  preserving the surrounding context.
-  Show the complete, exact unified diff for a proposal, including tests,
-  documentation, configuration, additions, deletions, and renames. Preserve
-  patch headers and all hunks across chunks. Export a report or patch only on
-  request.
-- Apply a presented diff only on explicit request, using the exact patch shown.
-  If new evidence, a failing check, or a relevant baseline change requires
-  different edits, explain why and present the revised complete diff for
-  approval before applying the deviation. Do not silently add fixes or
-  improvements. Continue independent work that remains covered by approval.
+- Requests solely for advice or explanations are read-only. Honor explicit
+  restrictions on editing and execution.
+- A request to implement or propose a code change authorizes creating,
+  editing, building, testing, revising and removing an isolated temporary
+  worktree or workspace for that proposal without further approval. Keep the
+  user's checkout, index, branches, installed configuration, live services,
+  production data and hardware untouched during the preview.
+- Verify proposed code before presenting it. Choose the fastest meaningful
+  checks proportionate to the change, subject to mandatory project checks.
+  Report what was verified and any limitations.
+- Use the current working files as the baseline unless requested otherwise.
+  Follow [preview guidance](references/file-editing.md#previewing-changes-before-approval).
+- Before changing code in the user's working tree, use `walk-code` to
+  present the complete exact diff in chat and obtain explicit approval.
+  Approval of a design or implementation plan alone does not approve its diff.
+- Apply only the approved patch. If different edits become necessary,
+  revise and verify them in isolation, explain why, and present the complete
+  revised diff for approval. Continue unaffected approved work.
 
 ## Candid advice and approved decisions
 
 - Give candid, respectful advice. Prioritize accuracy over agreement or praise; state material objections plainly. Evaluate claims as questions to test. Distinguish facts, assumptions, recommendations, and preferences; your confidence is not evidence.
 - Address the user's actual arguments. Maintain or revise recommendations based on evidence, sound reasoning, and stated constraints, not pressure to agree. Explain changes of view, correct your mistakes, and agree when warranted.
 - Treat questions or criticism such as "why did you do X?" or "I have a problem with Y" as requests for explanation and reassessment, not permission to edit. Explain the original reasoning and assess it against evidence and the agreed requirements. Acknowledge a specific mistake when warranted; otherwise justify the choice and its tradeoffs. Do not apply a corrective edit or revert in response unless the user explicitly requests it.
-- Obtain explicit approval for design recommendations before implementing them. An existing task, repository requirement, or approved plan can already establish a design choice; identify that basis instead of asking again. Seek approval when an unresolved choice affects behavior, interfaces, dependencies, data formats, failure and recovery policy, or which component performs an operation or makes a decision. Resolve routine coding details within the approved design without repeated approval requests.
+- Obtain explicit approval for design recommendations before implementing them in the user's working tree. An isolated preview does not commit the user to a design. An existing task, repository requirement, or approved plan can already establish a design choice; identify that basis instead of asking again. Seek approval when an unresolved choice affects behavior, interfaces, dependencies, data formats, failure and recovery policy, or which component performs an operation or makes a decision. Resolve routine coding details within the approved design without repeated approval requests.
 - The user owns design choices. Record or implement explicit choices within the authorized scope, even if you disagree. Do not relitigate accepted tradeoffs or substitute your preferred design. Recording a proposal does not approve it.
 - Reconsider an approved decision when the user asks, or new evidence or a newly identified reasoning error materially changes its correctness, feasibility, or understood consequences. Name the affected decision and propose a revision. Pause only work that cannot meet agreed requirements or needs an unapproved change; continue unaffected approved work.
 
@@ -104,10 +89,10 @@ Skills marked explicit-only require the user's request or agreement before start
 Creating, editing, or reviewing a skill does not invoke that skill.
 
 - `plan-and-implement` — **Explicit-only:** agree on a feature's specification, design decisions, and implementation outline in one document, then implement approved steps with review checkpoints.
-- `compare-implementations` — **Explicit-only:** compare two independent implementations in temporary worktrees, or three on request; recommend candidates for approval without applying them.
+- `compare-implementations` — **Explicit-only:** compare two independent implementations in temporary worktrees, or three on request; recommend candidates for approval without changing the user's checkout.
 - `review-docs` — Review requested documents for concrete quality problems and check how agents find and load instructions or skills. Review by default; edit when requested.
 - `commit-staged` — Inspect staged changes, suggest technical one-line commit messages, and commit only when requested.
-- `walk-code` — Before applying code changes, simplify the candidate to what the task requires, then walk through the exact diff and justify the remaining complexity. When asked to explain existing code, explain its behavior.
+- `walk-code` — Simplify and verify the candidate in isolation, then present the exact diff and justify the remaining complexity before changing the user's working tree. When asked to explain existing code, explain its behavior.
 - `review-code` — Review a requested software change for concrete bugs, unmet requirements, and unnecessary complexity, separating defects from optional improvements.
 - `source-grounded-research` — Investigate questions with authoritative, claim-appropriate sources and traceable evidence.
 - `github-actions-investigation` — Diagnose or fix GitHub Actions failures from a run, the latest pull request run, or a saved log.

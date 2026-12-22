@@ -5,7 +5,10 @@ description: Simplify proposed code changes before presenting the exact diff for
 
 # Walk through code
 
-For a proposed change, follow the shared preview and approval instructions.
+Follow the shared preview and approval rules. You may apply, revise and
+verify the proposal in its isolated temporary worktree without further
+approval.
+
 For a request to explain existing code, focus on how it behaves. Suggest
 simplifications to that code only when the user asks for them.
 
@@ -33,25 +36,27 @@ simplifications to that code only when the user asks for them.
    Present optional additions separately only when their benefit warrants
    the user's attention. Include them only with explicit approval.
 
-   Walk through the exact diff, including every changed line in tests and
-   supporting files. Explain each change and the complexity it retains.
+   **Present the verified proposal in chat.** Start with a compact map of
+   affected files and symbols. State what the checks demonstrated and what
+   remains unverified. Give each logical group a heading, a short explanation
+   of the change and the complexity it retains, and one fenced `diff` block.
+
+   Show the complete, exact unified diff, including tests, documentation,
+   configuration, additions, deletions and renames. Split lengthy walkthroughs
+   into logical sections or numbered chat installments. Preserve patch headers,
+   all hunks and surrounding context across installments. Export a report or
+   patch only on request.
+
+   Include at least five unchanged lines before and after each change where
+   available (`git diff -U5`). Prefer the entire enclosing function when short.
+   For longer functions, expand context as needed to show relevant conditions,
+   loops, initialization and subsequent use of changed values. Use `git diff -W`
+   or increase unified diff context as appropriate. For brevity, shorten the
+   explanation. Reduce source context only on explicit request.
+
    Pause after each coherent change unless the user requests the whole
-   walkthrough. "Continue" advances the walkthrough. Apply the exact patch
-   only on explicit request. If a check or review requires another edit,
-   explain why and walk through the revised patch before applying it.
-
-   **Show sufficient surrounding context.** Follow the shared diff context
-   requirements. A reader should be able to understand where a change occurs,
-   what leads into it, and what happens afterward without opening the source
-   file.
-
-   Prefer showing the entire enclosing function when reasonably short. For
-   longer functions, include enough surrounding code to understand the relevant
-   control flow, variable initialization, and subsequent use of changed values.
-   Use `git diff -W` or increase unified diff context where appropriate.
-
-   If the user requests brevity, shorten the explanation before reducing
-   source context.
+   walkthrough. "Continue" advances the walkthrough. Wait for explicit approval
+   of the exact patch before changing the user's working tree.
 
    **For existing code, show the source you are explaining.** For each portion of the walk, name the file
    and function, then paste the smallest complete source block that demonstrates the
