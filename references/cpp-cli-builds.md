@@ -32,13 +32,29 @@ For a missing `msvcurt.lib`, inspect project settings and build/linker logs for
 unsupported since Visual Studio 2017. This is a diagnostic lead, not proof of
 the cause of every missing-library error.
 
+## When .NET Framework tests reference a C++/CLI executable
+
+If Release uses `CompileAsManaged=Pure`, check for an approved test-only
+DLL build before starting MSBuild. Use it first when the project and
+configuration match. A normal Debug build can succeed even when NUnit
+cannot load the executable during discovery (`0x80131019`).
+
+Use temporary MSBuild imports for the test build.
+
+- In `ForceImportBeforeCppProps`, set `ConfigurationType` to `DynamicLibrary`
+  in a `PropertyGroup`.
+- In `ForceImportBeforeCppTargets`, set `ClCompile/CompileAsManaged` to
+  `true` and clear `Link/EntryPointSymbol` in an `ItemDefinitionGroup`.
+
+Build the test project and its dependencies with Visual Studio MSBuild.
+Check the normal Debug application build separately when required.
+
 ## Scope temporary workarounds
 
 Apply documented or approved overrides only to the intended project and
-configuration. C++ `ForceImportBeforeCppProps` and `ForceImportBeforeCppTargets`
-imports can support this; check import order and the effective compiler/linker
-settings.
-Restore previous process environment values in `finally`, including on failure.
+configuration and platform. Check the import order and effective compiler
+and linker settings. Restore previous process environment values in `finally`,
+including on failure.
 Avoid persistent machine settings or production project changes to unblock a
 local test build. Changing an executable to a DLL or clearing its entry point
 changes the artifact being validated. Restoring environment variables does not
@@ -46,7 +62,13 @@ restore build outputs; rebuild normally before producing release artifacts.
 
 ## Run the intended tests
 
-Match the test-process architecture to native dependencies. Build the intended
+Before creating a temporary test folder, check the configured fixture path
+(for example, `SSR_TEST_FOLDER_PATH`). Copy the required fixtures into the
+isolated folder before pointing the test process at it. If the tests need
+native DLLs outside the test assembly directory, prepend the matching build
+output directories to `PATH` for the test process only.
+
+Match the VSTest process architecture to native dependencies. Build the intended
 configuration before testing; do not treat an old DLL as current evidence.
 Use adapter discovery or a maintained fixture list, not source-code regexes.
 When documented process-wide state requires isolation between fixtures, start
