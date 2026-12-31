@@ -46,6 +46,13 @@ work needs an owner, a defined lifetime, and a way to observe failures.
 Do not block the UI thread with `.Result`, `.Wait()`, or equivalent synchronous
 waits on asynchronous work.
 
+Prefer direct method calls, ordinary control flow and awaiting existing tasks.
+Before introducing additional `Task` objects, `TaskCompletionSource`, `Action`
+or `Func` delegates, or storing references to them, investigate whether the
+existing operations and synchronization already support the required behavior.
+Justify additional coordination with a specific need involving execution
+order, concurrency, lifetime or failure handling.
+
 ## Preserve useful failures
 
 Catch exceptions when you can recover, translate them for the caller, or add
