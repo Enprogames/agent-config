@@ -73,6 +73,15 @@ Use `var` when the type is apparent; use an explicit type when it helps the
 reader understand the value or contract. Prefer ordinary loops when mutation,
 ordering, or side effects make a LINQ expression harder to follow.
 
+## Keep test-specific concerns in tests
+
+Prefer testing observable behavior through production interfaces. When tests
+require access to private state, particularly in legacy code, consider using
+reflection within the test project before expanding the production interface
+or introducing test-specific behavior. Keep reflection localized and use
+existing test helpers where practical. Avoid coupling tests to implementation
+details when the same behavior can be verified through a stable interface.
+
 ## Optional braces enforcement
 
 A repository can express the braces preference in `.editorconfig`:
